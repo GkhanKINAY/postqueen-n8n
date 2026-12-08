@@ -6,12 +6,12 @@
 	"resources": {
 		"credentialDocumentation": [
 			{
-				"url": "https://docs.postqueen.ai/public-api"
+				"url": "https://docs.postqueen.ai/public-api/n8n"
 			}
 		],
 		"primaryDocumentation": [
 			{
-				"url": "https://docs.postqueen.ai/public-api"
+				"url": "https://docs.postqueen.ai/public-api/n8n"
 			}
 		]
 	}
