@@ -10,7 +10,7 @@ export class PostQueenApi implements ICredentialType {
 	name = 'postqueenApi';
 	displayName = 'PostQueen API';
 	icon: Icon = 'file:../nodes/Postqueen/postqueen.svg';
-	documentationUrl = 'https://docs.postqueen.ai/public-api';
+	documentationUrl = 'https://docs.postqueen.ai/public-api/n8n';
 	properties: INodeProperties[] = [
 		{
 			displayName: 'API Key',
@@ -18,6 +18,8 @@ export class PostQueenApi implements ICredentialType {
 			type: 'string',
 			typeOptions: { password: true },
 			default: '',
+			description:
+				'In PostQueen, open Connections > API key to copy it. Only workspace admins can see the key.',
 		},
 		{
 			displayName: 'Host',
