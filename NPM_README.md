@@ -63,7 +63,7 @@ In Docker, install it into a folder on the host, mount that folder into the cont
 | Upload File | Upload an image or video from a binary property |
 | Video Function | Run a helper of a video type, such as `loadVoices` on `image-text-slides` for the voice IDs. **Additional Parameters** are sent to the helper as its `params` |
 
-Video generation uses the AI video credits of your plan. Each network may also need settings of its own on Create Post; the [public API docs](https://docs.postqueen.ai/public-api/introduction) list them per network.
+Video generation uses the AI video credits of your plan. If Retry On Fail runs Generate Video again for the same item, the retry waits for the video the first try started instead of making and paying for a second one. Each network may also need settings of its own on Create Post; the [public API docs](https://docs.postqueen.ai/public-api/introduction) list them per network.
 
 ### Workflow ideas
 
