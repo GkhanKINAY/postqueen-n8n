@@ -9,7 +9,8 @@ import {
 import { NodeConnectionTypes } from 'n8n-workflow';
 import { postqueenApiRequest, videoIdempotencyKey } from './GenericFunctions';
 
-export class PostQueen implements INodeType {
+// n8n loads the class named after the file (Postqueen.node.js), so the two must match
+export class Postqueen implements INodeType {
 	description: INodeTypeDescription = {
 		displayName: 'PostQueen',
 		name: 'postqueen',
