@@ -7,7 +7,7 @@ import {
 	NodeOperationError,
 } from 'n8n-workflow';
 import { NodeConnectionTypes } from 'n8n-workflow';
-import { postqueenApiRequest } from './GenericFunctions';
+import { postqueenApiRequest, videoIdempotencyKey } from './GenericFunctions';
 
 export class PostQueen implements INodeType {
 	description: INodeTypeDescription = {
@@ -777,7 +777,16 @@ export class PostQueen implements INodeType {
 						});
 					}
 
-					responseData = await postqueenApiRequest.call(this, 'POST', '/generate-video', body);
+					// A retry of this item sends the same key and gets the same video, not a second charge
+					const idempotencyKey = videoIdempotencyKey.call(this, i);
+					responseData = await postqueenApiRequest.call(
+						this,
+						'POST',
+						'/generate-video',
+						body,
+						{},
+						idempotencyKey ? { headers: { 'Idempotency-Key': idempotencyKey } } : {},
+					);
 				}
 
 				if (operation === 'videoFunction') {

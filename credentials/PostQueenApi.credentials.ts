@@ -43,7 +43,8 @@ export class PostQueenApi implements ICredentialType {
 
 	test: ICredentialTestRequest = {
 		request: {
-			baseURL: '={{$credentials.host}}',
+			// Trailing slashes off Host, as the node does, so the test calls the address the operations call
+			baseURL: '={{$credentials.host.replace(/\\/+$/, "")}}',
 			url: '=/public/v1/is-connected',
 		},
 	};

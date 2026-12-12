@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.0.8] - 2026-12-12
+
+### Fixed
+
+- Generate Video can no longer make and pay for the same video twice. The API holds the request open while the video is made, so a proxy could cut it, and Retry On Fail then started a second video. The node now sends an `Idempotency-Key` that a retry of the same item repeats, and the API answers the retry with the video the first try started. Another item, another pass of a loop or another execution sends a different key. When n8n gives no execution id, the node sends no key, as before.
+- A Host ending in `/` works on every server. The node called `//public/v1`, which the API answers with 404 unless a proxy in front of it merges the slashes, as PostQueen Cloud's does. The node now drops trailing slashes from Host, and so does the credential test.
+
 ## [1.0.7] - 2026-12-08
 
 ### Changed
